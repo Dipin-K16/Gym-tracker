@@ -21,6 +21,7 @@ jobs:
           java-version: '17'
 
       - name: Build the APK
+        working-directory: GymTracker
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
@@ -30,7 +31,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GymTracker-apk
-          path: GymTracker.apk
+          path: GymTracker/GymTracker.apk
 
       - name: Publish it as a release you can download on your phone
         uses: softprops/action-gh-release@v2
@@ -38,4 +39,4 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: Gym Tracker build ${{ github.run_number }}
           body: Open this page on your phone and tap GymTracker.apk to install or update the app. Your data stays when you update.
-          files: GymTracker.apk
+          files: GymTracker/GymTracker.apk
