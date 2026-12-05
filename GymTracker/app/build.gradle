@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Each GitHub build gets a higher version number, so a new APK installs over the old one.
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace = 'com.rohith.gymtracker'
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = 'com.rohith.gymtracker'
+        minSdk = 26
+        targetSdk = 34
+        versionCode = buildNumber
+        versionName = "1.0.${buildNumber}"
+    }
+
+    // A fixed key that lives in this project. Every build is signed with the same key,
+    // so updates install over the old app and keep your data.
+    signingConfigs {
+        debug {
+            storeFile = file('debug.keystore')
+            storePassword = 'android'
+            keyAlias = 'androiddebugkey'
+            keyPassword = 'android'
+            storeType = 'pkcs12'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.debug
+        }
+        release {
+            minifyEnabled = false
+            signingConfig = signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
