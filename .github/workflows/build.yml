@@ -21,10 +21,13 @@ jobs:
           java-version: '17'
 
       - name: Build the APK
+        working-directory: GymTracker
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk GymTracker.apk
+
+      - name: Copy APK to repository root
+        run: cp GymTracker/app/build/outputs/apk/debug/app-debug.apk GymTracker.apk
 
       - name: Keep the APK with this run
         uses: actions/upload-artifact@v4
